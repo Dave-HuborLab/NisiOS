@@ -1,38 +1,43 @@
-# NisiOS
+# NisiOS 3
 
-**Sistema Operativo interattivo** che illustra il curriculum di **Davide Nisi**.
+**Il sistema operativo che racconta Davide Nisi**: IT Manager e sistemista. Un desktop nel browser da esplorare come un vero OS per scoprire esperienza, competenze, certificazioni e progetti.
 
-Un desktop simulato (stile OS moderno) con finestre trascinabili, taskbar, menu Start e un **terminal** funzionale. Tutto statico, pronto per GitHub Pages.
+Statico al 100% (HTML, CSS e JavaScript puro, senza build) e pronto per GitHub Pages.
 
-## Contenuto
+## Cosa c'è dentro
 
-- **About** — profilo, formazione, referenze
-- **Experience** — Caracol AM + background IT
-- **Certifications** — Apple (ACMT, ACIT…), Android Enterprise, SCCM, Claude 101
-- **Projects** — Emmelibri PDL Rollout e altri
-- **Skills** — barre di competenza + stack
-- **Terminal** — comandi `whoami`, `certs`, `neofetch`, `help`, ecc.
-- **Contact** — link LinkedIn
+| App | Contenuto |
+| --- | --- |
+| **Su di me** | profilo, numeri chiave, bio, formazione, focus |
+| **Carriera** | timeline interattiva dei ruoli con durate calcolate in automatico |
+| **Competenze** | barre per area + stack di strumenti |
+| **Certificazioni** | Apple, Android Enterprise, Microsoft/IT, AI, filtrabili, più i corsi |
+| **Progetti** | Emmelibri PDL Rollout, fase per fase |
+| **Referenze** | raccomandazioni LinkedIn |
+| **Curriculum.pdf** | CV impaginato, stampabile e salvabile in PDF |
+| **File** | file system virtuale `~/` con carriera, certificazioni, progetti… |
+| **Terminale** | `help`, `whoami`, `ls`, `cd`, `cat`, `tree`, `open`, `neofetch`, `sudo assumi-davide`… (TAB per completare) |
+| **Contatti** | LinkedIn |
+| **Impostazioni** | tema chiaro/scuro/auto, colore d'accento, 5 sfondi, widget, animazioni |
 
-I dati sono basati sulle informazioni **pubbliche** del profilo LinkedIn:  
-[linkedin.com/in/davide-nisi-8a7324137](https://it.linkedin.com/in/davide-nisi-8a7324137)
+Inoltre: sequenza di boot, schermata di blocco, barra dei menu, dock, finestre trascinabili e ridimensionabili, ricerca stile Spotlight (**Ctrl/⌘+K**), menu contestuale sul desktop, notifiche e widget.
 
-## Come pubblicare su GitHub Pages
+Su smartphone l'interfaccia diventa una home a griglia con app a schermo intero.
 
-1. Vai su **Settings → Pages**.
-2. Source: **Deploy from a branch** → branch `main` → cartella `/ (root)`.
-3. Salva. Dopo 1-2 minuti il sito sarà live su:
-   `https://Dave-HuborLab.github.io/NisiOS/`
+## Struttura
 
-## Personalizzazione
+```
+index.html        shell della pagina
+css/nisios.css    stile, temi, sfondi, responsive, stampa
+js/data.js        ← TUTTI i dati del CV (modifica qui)
+js/apps.js        app, icone, file system virtuale, terminale
+js/os.js          window manager, dock, spotlight, impostazioni
+```
 
-- Modifica i dati in `app.js` (oggetto `PROFILE`, `CERTS`, `PROJECTS`, `SKILLS`).
-- Cambia colori e stile in `styles.css` (variabili CSS in `:root`).
+Per aggiornare il CV basta modificare `js/data.js`: desktop, terminale, file system, ricerca e PDF si aggiornano da soli.
 
-## Licenza
+## Pubblicazione su GitHub Pages
 
-Uso personale / portfolio. Dati del CV di proprietà di Davide Nisi.
+**Settings → Pages → Deploy from a branch → `main` / root.** Il sito sarà su `https://dave-huborlab.github.io/NisiOS/`.
 
----
-
-**NisiOS v1.0** · Built for GitHub Pages · Static HTML/CSS/JS
+Dati tratti dal profilo LinkedIn pubblico: [linkedin.com/in/davide-nisi-8a7324137](https://www.linkedin.com/in/davide-nisi-8a7324137).

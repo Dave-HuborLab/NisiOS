@@ -1,90 +1,92 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>NisiOS — Davide Nisi | IT Manager</title>
-  <meta name="description" content="NisiOS: sistema operativo interattivo del CV di Davide Nisi - IT Manager presso Caracol AM.">
-  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NisiOS — Davide Nisi · IT Manager</title>
+  <meta name="description" content="NisiOS è il sistema operativo interattivo che racconta Davide Nisi: IT Manager, sistemista, esperienza, certificazioni e competenze.">
+  <meta name="theme-color" content="#0b0d12">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="styles.css">
+  <meta property="og:title" content="NisiOS — Davide Nisi">
+  <meta property="og:description" content="Il CV di Davide Nisi, IT Manager, sotto forma di sistema operativo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b8cff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EDN%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nisios.css">
 </head>
 <body>
-  <div id="boot-screen">
-    <div class="boot-content">
-      <div class="boot-logo">Nisi<span>OS</span></div>
-      <div class="boot-subtitle">Industrial Edition</div>
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <div class="boot-status">Inizializzazione moduli IT…</div>
+  <!-- BOOT -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-mark"><span>DN</span></div>
+      <div class="boot-name">Nisi<b>OS</b></div>
+      <div class="boot-bar"><i></i></div>
+      <pre class="boot-log" id="boot-log"></pre>
     </div>
   </div>
 
+  <!-- LOCK SCREEN -->
+  <div id="lock" class="hidden">
+    <div class="lock-top">
+      <div class="lock-time" id="lock-time">--:--</div>
+      <div class="lock-date" id="lock-date"></div>
+    </div>
+    <div class="lock-user">
+      <div class="avatar xl" id="lock-avatar">DN</div>
+      <div class="lock-name" id="lock-name">Davide Nisi</div>
+      <div class="lock-role" id="lock-role">IT Manager</div>
+      <button class="lock-btn" id="lock-btn" type="button">Accedi <span aria-hidden="true">→</span></button>
+      <div class="lock-hint">Clicca o premi un tasto qualsiasi</div>
+    </div>
+  </div>
+
+  <!-- DESKTOP -->
   <div id="desktop" class="hidden">
-    <div class="desktop-icons" id="desktop-icons">
-      <div class="icon" data-window="about" title="About Me">
-        <div class="icon-img">DN</div>
-        <span>About</span>
+    <header id="menubar">
+      <div class="mb-left">
+        <button class="mb-logo" id="mb-logo" type="button" aria-label="Menu di sistema"><span>DN</span></button>
+        <span class="mb-app" id="mb-app">Finder</span>
+        <nav class="mb-menus" id="mb-menus"></nav>
       </div>
-      <div class="icon" data-window="experience" title="Esperienza">
-        <div class="icon-img">IT</div>
-        <span>Experience</span>
+      <div class="mb-right">
+        <button class="mb-icon" id="mb-search" type="button" aria-label="Cerca (Ctrl+K)"></button>
+        <span class="mb-icon mb-static" id="mb-wifi" aria-hidden="true"></span>
+        <span class="mb-icon mb-static" id="mb-batt" aria-hidden="true"></span>
+        <button class="mb-clock" id="mb-clock" type="button"></button>
       </div>
-      <div class="icon" data-window="certs" title="Certificazioni">
-        <div class="icon-img">CE</div>
-        <span>Certs</span>
-      </div>
-      <div class="icon" data-window="projects" title="Progetti">
-        <div class="icon-img">PR</div>
-        <span>Projects</span>
-      </div>
-      <div class="icon" data-window="terminal" title="Terminal">
-        <div class="icon-img term-icon">$</div>
-        <span>Terminal</span>
-      </div>
-      <div class="icon" data-window="skills" title="Competenze">
-        <div class="icon-img">SK</div>
-        <span>Skills</span>
-      </div>
-      <div class="icon" data-window="contact" title="Contatti">
-        <div class="icon-img">@</div>
-        <span>Contact</span>
-      </div>
-    </div>
+    </header>
 
-    <div id="windows-container"></div>
+    <main id="workspace">
+      <div id="icons" class="desk-icons"></div>
+      <aside id="widgets"></aside>
+      <div id="windows"></div>
+    </main>
 
-    <div id="taskbar">
-      <div class="taskbar-left">
-        <button id="start-btn" type="button">NisiOS</button>
-        <div class="running-apps" id="running-apps"></div>
-      </div>
-      <div class="taskbar-right">
-        <span id="clock"></span>
-      </div>
-    </div>
+    <nav id="dock" aria-label="Dock"></nav>
 
-    <div id="start-menu" class="hidden">
-      <div class="start-header">
-        <strong>Davide Nisi</strong>
-        <span>IT Manager · Caracol AM</span>
+    <div id="sysmenu" class="popover hidden"></div>
+    <div id="ctxmenu" class="popover hidden"></div>
+    <div id="panel" class="hidden"></div>
+    <div id="toasts"></div>
+
+    <div id="spotlight" class="hidden" role="dialog" aria-label="Cerca">
+      <div class="sl-box">
+        <div class="sl-input-row">
+          <span class="sl-ico" id="sl-ico"></span>
+          <input id="sl-input" type="text" placeholder="Cerca app, aziende, certificazioni, competenze…" autocomplete="off" spellcheck="false">
+          <kbd>esc</kbd>
+        </div>
+        <div class="sl-results" id="sl-results"></div>
       </div>
-      <ul>
-        <li data-window="about">About Me</li>
-        <li data-window="experience">Experience</li>
-        <li data-window="certs">Certifications</li>
-        <li data-window="projects">Projects</li>
-        <li data-window="skills">Skills & Tools</li>
-        <li data-window="terminal">Terminal</li>
-        <li data-window="contact">Contact</li>
-      </ul>
-      <div class="start-footer">NisiOS v2.1 · Auto Responsive</div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <div id="print-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/os.js"></script>
 </body>
 </html>
